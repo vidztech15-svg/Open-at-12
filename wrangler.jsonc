@@ -1,0 +1,7 @@
+{
+  "name": "open-at-12",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "LETTERS", "id": "PASTE_YOUR_KV_ID_HERE" }]
+}
