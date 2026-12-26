@@ -82,7 +82,7 @@ footer{margin-top:2.5rem;font:700 1.1rem Fraunces,serif;color:var(--gold)}
 <h1>Say it now. They open it at midnight.</h1>
 <p>Who deserves your first words of 2027?</p>
 <p id="left"></p>
-<div class="card" id="mine"><label for="owner">Want letters from many people? Get your own letter box.</label><input id="owner" maxlength="30" placeholder="Your name"><button type="button" class="go" id="make">Create my letter box</button></div>
+<div class="card" id="mine"><label for="owner">Want letters from many people? Get your own letter box.</label><input id="owner" maxlength="30" placeholder="Your name"><button type="button" class="go" id="make">Create my letter box</button><a class="go" id="check" hidden>Check my letter box</a></div>
 <form id="f"><p id="stepname"></p><div class="card step"><label for="to">Who is it for? (nickname is fine, or leave blank)</label><input id="to" maxlength="30" placeholder="Bestie, Mum, you know who">
 <div class="row"><input type="checkbox" id="anon"><label for="anon">Send anonymously 🕶️</label></div>
 <div id="named"><label for="from">Signed by</label><input id="from" maxlength="30" placeholder="Your name"></div>
@@ -113,7 +113,7 @@ footer{margin-top:2.5rem;font:700 1.1rem Fraunces,serif;color:var(--gold)}
 <section id="inbox" hidden>
 <h1 id="boxhead"></h1>
 <p id="boxinfo"></p>
-<div class="card"><label for="pub">Share this so people can write to you</label><input id="pub" readonly><label for="priv">Your private key link. Save it and never share it.</label><input id="priv" readonly></div>
+<div class="card"><label for="pub">Share this so people can write to you</label><input id="pub" readonly><button type="button" class="go" data-copy="pub">Copy share link</button><a class="go" id="boxwa" target="_blank" rel="noopener">Share on WhatsApp</a><label for="priv">Your private key link. Save it and never share it.</label><input id="priv" readonly><button type="button" class="go" data-copy="priv">Copy private link</button></div>
 <div id="list"></div>
 </section>
 <section id="read" hidden>
@@ -277,6 +277,7 @@ async function mail(){
   $('boxhead').textContent=b.name+'’s letter box';
   $('boxinfo').textContent=b.count+' letter(s) waiting. '+(b.locked?'They open at midnight on 31 December.':'Happy New Year!');
   $('pub').value=root()+'#b-'+o[1];$('priv').value=location.href;
+  $('boxwa').href='https://wa.me/?text='+encodeURIComponent('Drop me a New Year letter, signed or anonymous: '+$('pub').value);
   for(const l of b.letters){
     const d=JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(l.data.match(/../g),v=>parseInt(v,16)),DecompressionStream)));
     const card=document.createElement('div'),p=document.createElement('p'),del=document.createElement('button');
@@ -287,6 +288,9 @@ async function mail(){
     card.append(p,del);$('list').append(card);
   }
 }
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const f=$(b.dataset.copy);try{await navigator.clipboard.writeText(f.value);b.textContent='Copied ✓'}catch(e){f.select();b.textContent='Press and hold the link to copy'}});
+function saved(){let v='';try{v=localStorage.getItem('mybox')||''}catch(e){}if(v){$('check').href='#o-'+v;$('check').hidden=false}}
+saved();addEventListener('hashchange',saved);
 addEventListener('hashchange',mail);
 mail();
 </script>
