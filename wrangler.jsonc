@@ -3,7 +3,9 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  "kv_namespaces": [{ "binding": "LETTERS", "id": "ff55477cc1e54d7384ce1ed312a8286e" }]
+  "kv_namespaces": [
+    { "binding": "LETTERS", "id": "ff55477cc1e54d7384ce1ed312a8286e" }
+  ],
   "observability": {
     "logs": {
       "enabled": true,
